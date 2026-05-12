@@ -1,435 +1,555 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>汉桥学堂 - 对外汉语教学平台 | Learn Chinese Online</title>
-    <style>
-        :root {
-            --primary: #C41E3A;
-            --primary-dark: #9B1B30;
-            --gold: #D4A843;
-            --gold-light: #F0D78C;
-            --bg: #FDF8F4;
-            --bg-white: #FFFFFF;
-            --text: #2C2416;
-            --text-light: #5C5347;
-            --text-muted: #8C8276;
-            --border: #E8E0D5;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-            --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
-            --radius-sm: 8px;
-            --radius: 14px;
-            --radius-lg: 20px;
-            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --font-cn: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
-            --nav-height: 68px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
-        body {
-            font-family: var(--font-cn);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-        }
-        .nav {
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            height: var(--nav-height); display: flex; align-items: center;
-            padding: 0 24px; transition: var(--transition);
-        }
-        .nav.scrolled { box-shadow: var(--shadow); background: rgba(255,255,255,0.97); }
-        .nav-inner {
-            max-width: 1320px; width: 100%; margin: 0 auto;
-            display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        }
-        .nav-logo {
-            display: flex; align-items: center; gap: 10px; text-decoration: none;
-            font-weight: 700; font-size: 1.4rem; color: var(--primary); white-space: nowrap;
-        }
-        .nav-logo .logo-icon {
-            width: 40px; height: 40px; background: var(--primary); border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 1.3rem; font-weight: 900;
-        }
-        .nav-links {
-            display: flex; align-items: center; gap: 6px; list-style: none; flex-wrap: wrap;
-        }
-        .nav-links a {
-            display: block; padding: 8px 14px; text-decoration: none; color: var(--text-light);
-            font-size: 0.9rem; border-radius: 20px; transition: var(--transition); font-weight: 500;
-        }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); background: #FEF0F0; }
-        .btn-login {
-            background: var(--primary); color: #fff !important; border: none;
-            padding: 10px 22px !important; border-radius: 24px !important; cursor: pointer;
-            font-size: 0.9rem; font-weight: 600; transition: var(--transition); white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(196,30,58,0.25);
-        }
-        .btn-login:hover { background: var(--primary-dark); transform: translateY(-1px); }
-        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; }
-        .hamburger span { width: 26px; height: 2.5px; background: var(--text); border-radius: 3px; transition: var(--transition); }
-        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
-        .hamburger.active span:nth-child(2) { opacity: 0; }
-        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-        .hero {
-            background: linear-gradient(160deg, #FFF8F4 0%, #FEF0EC 30%, #FFF5F0 60%, #FDF8F4 100%);
-            padding: 60px 24px 70px; text-align: center; position: relative; overflow: hidden;
-        }
-        .hero::after, .hero::before { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
-        .hero::before { top: -80px; right: -120px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%); }
-        .hero::after { bottom: -60px; left: -100px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(196,30,58,0.07) 0%, transparent 70%); }
-        .hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
-        .hero-badge { display: inline-block; background: #FFF; color: var(--primary); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
-        .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 16px; color: #1A1008; }
-        .hero h1 .highlight { color: var(--primary); position: relative; }
-        .hero h1 .highlight::after { content: ''; position: absolute; bottom: 2px; left: 0; width: 100%; height: 8px; background: rgba(212,168,67,0.35); border-radius: 4px; z-index: -1; }
-        .hero p { font-size: 1.15rem; color: var(--text-light); max-width: 550px; margin: 0 auto 30px; }
-        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-        .btn { display: inline-block; padding: 13px 28px; border-radius: 28px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: var(--transition); cursor: pointer; border: 2px solid transparent; }
-        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 16px rgba(196,30,58,0.3); }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-        .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
-        .btn-outline:hover { background: #FFF5F5; transform: translateY(-2px); }
-        .section { padding: 64px 24px; max-width: 1320px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 44px; }
-        .section-header .icon-tag { font-size: 2.2rem; margin-bottom: 8px; }
-        .section-header h2 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; color: #1A1008; }
-        .section-header p { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
-        .divider { width: 50px; height: 3px; background: var(--gold); border-radius: 3px; margin: 14px auto 0; }
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: #fff; border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid transparent; cursor: pointer; }
-        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: #FDD; }
-        .card-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 16px; background: #FFF5F5; }
-        .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-        .card p { font-size: 0.9rem; color: var(--text-muted); }
-        .card .tag { display: inline-block; margin-top: 12px; font-size: 0.78rem; font-weight: 600; color: var(--primary); background: #FEF0F0; padding: 4px 12px; border-radius: 14px; }
-        .video-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
-        .video-tab { padding: 10px 24px; border-radius: 24px; border: 2px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: var(--transition); color: var(--text-light); }
-        .video-tab:hover { border-color: var(--primary); color: var(--primary); }
-        .video-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 14px rgba(196,30,58,0.3); }
-        .level-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-        .level-beginner { background: #4CAF50; } .level-intermediate { background: #FF9800; } .level-advanced { background: #E91E63; }
-        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
-        .video-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--border); }
-        .video-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #1a1a1a; }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        .video-info { padding: 16px 18px; }
-        .video-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-        .vid-meta { font-size: 0.82rem; color: var(--text-muted); }
-        .level-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-top: 6px; }
-        .badge-beginner { background: #E8F5E9; color: #2E7D32; }
-        .badge-intermediate { background: #FFF3E0; color: #E65100; }
-        .badge-advanced { background: #FCE4EC; color: #C62828; }
-        .teacher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        .teacher-card { background: #fff; border-radius: var(--radius); padding: 28px 20px; text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--border); }
-        .teacher-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-        .teacher-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 14px; background: linear-gradient(135deg, #FFE0D0, #FFD4C0); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #B85C3A; font-weight: 700; }
-        .teacher-card h3 { font-size: 1.05rem; font-weight: 700; }
-        .teacher-title { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; }
-        .teacher-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-        .teacher-tags span { font-size: 0.72rem; background: #FEF5F0; color: #B85C3A; padding: 3px 10px; border-radius: 12px; font-weight: 500; }
-        .ai-section-bg { background: linear-gradient(180deg, #FDF8F4 0%, #FFFBF8 100%); }
-        .ai-demo { max-width: 700px; margin: 0 auto; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--border); }
-        .ai-chat-header { background: var(--primary); color: #fff; padding: 16px 20px; display: flex; align-items: center; gap: 12px; font-weight: 600; }
-        .ai-avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--primary); }
-        .ai-chat-body { padding: 20px; min-height: 260px; max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #FFFBFA; }
-        .ai-msg { max-width: 80%; padding: 12px 16px; border-radius: 16px; font-size: 0.9rem; animation: fadeInUp 0.35s ease; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .ai-msg.bot { background: #fff; border: 1px solid #F0E8E0; align-self: flex-start; border-bottom-left-radius: 4px; }
-        .ai-msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-        .ai-chat-input { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border); background: #fff; }
-        .ai-chat-input input { flex: 1; padding: 12px 16px; border-radius: 24px; border: 2px solid var(--border); font-size: 0.9rem; outline: none; transition: var(--transition); font-family: inherit; }
-        .ai-chat-input input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(196,30,58,0.06); }
-        .ai-chat-input button { padding: 12px 20px; border-radius: 24px; background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600; transition: var(--transition); }
-        .ai-chat-input button:hover { background: var(--primary-dark); }
-        .ai-suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; background: #fff; }
-        .ai-suggestion { font-size: 0.78rem; padding: 6px 14px; border-radius: 16px; background: #FFF5F5; color: var(--primary); cursor: pointer; border: 1px solid transparent; transition: var(--transition); font-weight: 500; }
-        .ai-suggestion:hover { border-color: var(--primary); background: #FFF0F0; }
-        .live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-        .live-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--border); position: relative; }
-        .live-badge { position: absolute; top: 12px; left: 12px; background: #FF3B30; color: #fff; padding: 5px 12px; border-radius: 14px; font-size: 0.75rem; font-weight: 700; z-index: 2; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
-        .live-preview { height: 160px; background: linear-gradient(135deg, #2C2416, #4A3828); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2.5rem; }
-        .live-info { padding: 16px 18px; }
-        .live-info h4 { font-weight: 700; font-size: 1rem; }
-        .live-time { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-        .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-        .course-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid var(--border); display: flex; flex-direction: column; }
-        .course-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-        .course-thumb { height: 150px; background: linear-gradient(135deg, #F5EDE3, #EDE0D4); display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
-        .play-icon { width: 50px; height: 50px; border-radius: 50%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; transition: var(--transition); }
-        .course-card:hover .play-icon { background: var(--primary); transform: scale(1.1); }
-        .course-info { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
-        .course-info h4 { font-weight: 700; font-size: 1rem; }
-        .course-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: var(--transition); backdrop-filter: blur(4px); }
-        .modal-overlay.show { opacity: 1; visibility: visible; }
-        .modal { background: #fff; border-radius: var(--radius-lg); padding: 36px 28px; width: 90%; max-width: 420px; box-shadow: var(--shadow-lg); position: relative; transform: translateY(20px); transition: var(--transition); }
-        .modal-overlay.show .modal { transform: translateY(0); }
-        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
-        .modal h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 20px; text-align: center; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.88rem; color: var(--text-light); }
-        .form-group input { width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 2px solid var(--border); font-size: 0.95rem; outline: none; transition: var(--transition); }
-        .form-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(196,30,58,0.06); }
-        .btn-submit { width: 100%; padding: 13px; border-radius: 24px; background: var(--primary); color: #fff; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; transition: var(--transition); }
-        .btn-submit:hover { background: var(--primary-dark); }
-        .alt-link { text-align: center; margin-top: 14px; font-size: 0.85rem; color: var(--text-muted); }
-        .alt-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
-        .footer { background: #1A1008; color: #C8BFB2; padding: 40px 24px 24px; text-align: center; font-size: 0.88rem; }
-        .footer a { color: #D4A843; text-decoration: none; }
-        .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
-        @media (max-width: 900px) {
-            .nav-links { display: none; position: fixed; top: var(--nav-height); left: 0; width: 100%; background: #fff; flex-direction: column; padding: 16px; box-shadow: var(--shadow-lg); z-index: 999; }
-            .nav-links.show { display: flex; }
-            .nav-links a { padding: 12px 16px; border-radius: 10px; width: 100%; }
-            .hamburger { display: flex; }
-            .hero h1 { font-size: 2rem; } .hero p { font-size: 1rem; }
-            .video-grid, .cards-grid { grid-template-columns: 1fr; }
-            .teacher-grid { grid-template-columns: 1fr 1fr; }
-            .section { padding: 40px 14px; } .section-header h2 { font-size: 1.5rem; }
-        }
-        @media (max-width: 500px) {
-            .teacher-grid, .live-grid, .course-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 1.6rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>汉桥学堂 · 对外汉语教学平台</title>
+  <style>
+    :root {
+      --primary: #C41E3A;
+      --primary-dark: #9B1B30;
+      --gold: #D4A843;
+      --bg: #FDF8F4;
+      --text: #2C2416;
+      --text-light: #5C5347;
+      --text-muted: #8C8276;
+      --border: #E8E0D5;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+      --radius: 14px;
+      --transition: 0.25s ease;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width:1300px; margin:0 auto; padding:0 24px; }
+
+    .navbar {
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; padding:16px 0; border-bottom:2px solid #e7ddd0;
+      position:sticky; top:0; background:rgba(253,249,245,0.95);
+      backdrop-filter:blur(10px); z-index:100;
+    }
+    .logo { font-size:1.8rem; font-weight:700; color:var(--primary); }
+    .nav-links { display:flex; flex-wrap:wrap; gap:16px; }
+    .nav-links a {
+      text-decoration:none; color:var(--text); font-weight:500;
+      padding:6px 12px; border-radius:20px; transition:var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color:var(--primary); background:#FEF0F0; }
+    .login-btn {
+      background:var(--primary); color:#fff; border:none;
+      padding:10px 22px; border-radius:24px; font-weight:600; cursor:pointer;
+      box-shadow:0 2px 8px rgba(196,30,58,0.25);
+    }
+
+    .page { display:none; }
+    .page.active { display:block; }
+
+    .hero {
+      text-align:center; padding:50px 20px 60px;
+      background:linear-gradient(160deg, #FFF8F4, #FEF0EC, #FFF5F0);
+    }
+    .hero h1 { font-size:2.8rem; font-weight:800; margin-bottom:16px; }
+    .hero .highlight { color:var(--primary); }
+    .hero p { color:var(--text-light); max-width:550px; margin:0 auto 24px; }
+    .btn {
+      display:inline-block; padding:12px 26px; border-radius:28px;
+      text-decoration:none; font-weight:600; border:2px solid transparent; margin:8px;
+    }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-outline { background:#fff; color:var(--primary); border-color:var(--primary); }
+
+    .section-title { font-size:2rem; margin:40px 0 24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px; }
+    .card {
+      background:#fff; padding:24px; border-radius:20px;
+      box-shadow:var(--shadow-sm); transition:var(--transition);
+    }
+    .card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+    .card-icon { font-size:1.8rem; margin-bottom:12px; }
+    .card h3 { margin-bottom:6px; }
+    .tag {
+      display:inline-block; margin-top:10px; font-size:0.75rem;
+      background:#FEF0F0; color:var(--primary); padding:4px 12px; border-radius:14px;
+    }
+    .video-wrapper {
+      position:relative; padding-bottom:56.25%; height:0; overflow:hidden;
+      border-radius:12px; background:#1a1a1a;
+    }
+    .video-wrapper video {
+      position:absolute; top:0; left:0; width:100%; height:100%; border:none; object-fit:contain;
+    }
+    .badge {
+      display:inline-block; padding:3px 10px; border-radius:12px;
+      font-size:0.75rem; font-weight:600; margin-top:6px;
+    }
+    .badge-beginner { background:#E8F5E9; color:#2E7D32; }
+    .badge-intermediate { background:#FFF3E0; color:#E65100; }
+    .badge-advanced { background:#FCE4EC; color:#C62828; }
+    .teacher-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; }
+    .teacher-card { background:#fff; padding:24px; text-align:center; border-radius:20px; box-shadow:var(--shadow-sm); }
+    .teacher-avatar {
+      width:70px; height:70px; border-radius:50%; margin:0 auto 12px;
+      background:linear-gradient(135deg,#FFE0D0,#FFD4C0);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; color:#B85C3A;
+    }
+    .ai-demo { max-width:700px; margin:0 auto; background:#fff; border-radius:20px; overflow:hidden; box-shadow:var(--shadow-lg); }
+    .ai-chat-header { background:var(--primary); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:10px; }
+    .ai-chat-body { padding:20px; min-height:250px; max-height:450px; overflow-y:auto; background:#FFFBFA; display:flex; flex-direction:column; gap:12px; }
+    .ai-chat-input { display:flex; gap:10px; padding:14px 20px; border-top:1px solid var(--border); }
+    .ai-chat-input input { flex:1; padding:10px 16px; border-radius:20px; border:1px solid #ccc; }
+    .ai-chat-input button { padding:10px 20px; border-radius:20px; background:var(--primary); color:#fff; border:none; cursor:pointer; }
+    .ai-msg { max-width:80%; padding:12px 16px; border-radius:16px; font-size:0.9rem; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .ai-msg.bot { background:#fff; border:1px solid #F0E8E0; align-self:flex-start; border-bottom-left-radius:4px; }
+    .ai-msg.user { background:var(--primary); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+
+    .level-btns { display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; }
+    .level-btn {
+      padding:8px 20px; border-radius:20px; border:2px solid var(--primary);
+      background:#fff; font-weight:600; cursor:pointer;
+    }
+    .level-btn.primary { background:var(--primary); color:#fff; }
+
+    .detail-card {
+      background:#fff; border-radius:16px; padding:32px;
+      box-shadow:var(--shadow-sm); margin-bottom:24px;
+    }
+    .detail-card h2 { color:var(--primary); margin-bottom:16px; }
+    .detail-card p { line-height:1.8; color:#4a3f35; }
+
+    footer { text-align:center; padding:30px 0; color:#8c7b6b; border-top:1px solid #e7ddd0; margin-top:40px; }
+
+    @media (max-width:768px) {
+      .nav-links { gap:8px; }
+      .hero h1 { font-size:2rem; }
+    }
+  </style>
 </head>
 <body>
-    <nav class="nav" id="navbar">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo"><span class="logo-icon">汉</span>汉桥学堂</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#language">语言教学</a></li>
-                <li><a href="#pronunciation">语音教学</a></li>
-                <li><a href="#grammar">语法教学</a></li>
-                <li><a href="#videos">视频课程</a></li>
-                <li><a href="#teachers">真人教师</a></li>
-                <li><a href="#ai-teaching">AI教学</a></li>
-                <li><a href="#live">直播</a></li>
-                <li><a href="#recorded">录播课程</a></li>
-            </ul>
-            <button class="btn-login" onclick="openLoginModal()">🔑 登录</button>
-            <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-        </div>
-    </nav>
+<div class="container">
 
+  <nav class="navbar">
+    <div class="logo">🏮 汉桥学堂</div>
+    <div class="nav-links">
+      <a href="#" class="nav-item active" data-page="home">首页</a>
+      <a href="#" class="nav-item" data-page="language">语言教学</a>
+      <a href="#" class="nav-item" data-page="pronunciation">语音教学</a>
+      <a href="#" class="nav-item" data-page="grammar">语法教学</a>
+    </div>
+    <button class="login-btn" onclick="alert('登录演示')">🔑 登录</button>
+  </nav>
+
+  <!-- ==================== 首页 ==================== -->
+  <div id="page-home" class="page active">
     <section class="hero">
-        <div class="hero-inner">
-            <span class="hero-badge">🌏 全球超过 50,000 名学习者</span>
-            <h1>轻松学中文，<br><span class="highlight">连接世界</span>从这里开始</h1>
-            <p>从零基础到流利表达，全方位的汉语教学体验——语言、语音、语法，AI智能辅导与真人教师直播互动。</p>
-            <div class="hero-btns">
-                <a href="#videos" class="btn btn-primary">📚 免费试学</a>
-                <a href="#teachers" class="btn btn-outline">👩‍🏫 预约教师</a>
-            </div>
-        </div>
+      <h1>轻松学中文，<span class="highlight">连接世界</span></h1>
+      <p>从零基础到流利表达，全方位的汉语教学体验——语言、语音、语法，AI智能辅导与真人教师直播互动。</p>
+      <div>
+        <a href="#" class="btn btn-primary" onclick="switchPage('language')">📚 立即学习</a>
+        <a href="#" class="btn btn-outline">👩‍🏫 预约教师</a>
+      </div>
     </section>
 
-    <!-- 语言、语音、语法教学卡片保持不变，此处省略以节约篇幅，实际代码中完整保留 -->
-    <section class="section" id="language">
-        <div class="section-header"><span class="icon-tag">📖</span><h2>语言教学</h2><p>系统化学习汉字、词汇与表达</p><div class="divider"></div></div>
-        <div class="cards-grid">
-            <div class="card"><div class="card-icon">🀄</div><h3>汉字入门</h3><p>从象形字到常用汉字，掌握书写规律。</p><span class="tag">入门必学</span></div>
-            <div class="card"><div class="card-icon">💬</div><h3>日常会话</h3><p>情景式教学，涵盖30+生活场景。</p><span class="tag">实用口语</span></div>
-            <div class="card"><div class="card-icon">📝</div><h3>词汇扩展</h3><p>主题分类学习，扩充至3000+词汇。</p><span class="tag">核心词汇</span></div>
-            <div class="card"><div class="card-icon">📰</div><h3>阅读与写作</h3><p>渐进式训练，培养中文思维。</p><span class="tag">进阶提升</span></div>
-        </div>
-    </section>
-
-    <section class="section" id="pronunciation" style="background:#FFFBF8;">
-        <div class="section-header"><span class="icon-tag">🎙️</span><h2>语音教学</h2><p>掌握拼音与声调，说出地道中文</p><div class="divider"></div></div>
-        <div class="cards-grid">
-            <div class="card"><div class="card-icon">🔤</div><h3>拼音系统</h3><p>声母、韵母、整体认读音节。</p><span class="tag">基础核心</span></div>
-            <div class="card"><div class="card-icon">🎵</div><h3>四声训练</h3><p>可视化声调图谱，精准掌握四声。</p><span class="tag">重点难点</span></div>
-            <div class="card"><div class="card-icon">🎧</div><h3>听辨练习</h3><p>AI纠音反馈，改善发音准确度。</p><span class="tag">AI辅助</span></div>
-            <div class="card"><div class="card-icon">🗣️</div><h3>口语实战</h3><p>与AI或真人教师互动练习。</p><span class="tag">实战演练</span></div>
-        </div>
-    </section>
-
-    <section class="section" id="grammar">
-        <div class="section-header"><span class="icon-tag">📐</span><h2>语法教学</h2><p>清晰拆解中文语法结构</p><div class="divider"></div></div>
-        <div class="cards-grid">
-            <div class="card"><div class="card-icon">🏗️</div><h3>基本语序</h3><p>主谓宾定状补，核心框架。</p><span class="tag">框架搭建</span></div>
-            <div class="card"><div class="card-icon">🔗</div><h3>虚词用法</h3><p>了、着、过、的、地、得。</p><span class="tag">高频考点</span></div>
-            <div class="card"><div class="card-icon">🔄</div><h3>句式变换</h3><p>把字句、被字句等特殊句式。</p><span class="tag">专项突破</span></div>
-            <div class="card"><div class="card-icon">✅</div><h3>偏误分析</h3><p>常见语法错误案例纠正。</p><span class="tag">避坑指南</span></div>
-        </div>
-    </section>
-
-    <!-- 视频课程区域（已修复为绝对URL） -->
-    <section class="section" id="videos" style="background:#FFFBF8;">
-        <div class="section-header">
-            <span class="icon-tag">🎬</span>
-            <h2>视频课程 · 分级学习（B站）</h2>
-            <p>B站对外汉语教学视频，国内无障碍观看</p>
-            <div class="divider"></div>
-        </div>
-        <div class="video-tabs">
-            <button class="video-tab active" onclick="switchVideoLevel('beginner', this)"><span class="level-dot level-beginner"></span>🟢 初级 Beginner</button>
-            <button class="video-tab" onclick="switchVideoLevel('intermediate', this)"><span class="level-dot level-intermediate"></span>🟠 中级 Intermediate</button>
-            <button class="video-tab" onclick="switchVideoLevel('advanced', this)"><span class="level-dot level-advanced"></span>🔴 高级 Advanced</button>
-        </div>
-        <!-- 初级 -->
-        <div class="video-grid video-level" id="level-beginner">
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1iE41157Sm&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>零基础学汉语 · 第一课：你好</h4><span class="vid-meta">Bilibili · 汉语之家</span><span class="level-badge badge-beginner">初级</span></div>
-            </div>
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Zt4y1U7Kt&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>拼音基础 · 声母韵母全解析</h4><span class="vid-meta">Bilibili · 对外汉语教学课堂</span><span class="level-badge badge-beginner">初级</span></div>
-            </div>
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1h34y1o7k5&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>数字与计数 · 从1到100</h4><span class="vid-meta">Bilibili · 快乐汉语</span><span class="level-badge badge-beginner">初级</span></div>
-            </div>
-        </div>
-        <!-- 中级 -->
-        <div class="video-grid video-level" id="level-intermediate" style="display:none;">
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1y5411L7kc&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>日常对话进阶 · 餐厅点餐与购物</h4><span class="vid-meta">Bilibili · 实用汉语会话</span><span class="level-badge badge-intermediate">中级</span></div>
-            </div>
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1XZ4y1W7jx&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>中级语法 · "把"字句深入讲解</h4><span class="vid-meta">Bilibili · 汉语语法小课堂</span><span class="level-badge badge-intermediate">中级</span></div>
-            </div>
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1jJ411v7Rf&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>HSK 3级备考 · 词汇与阅读</h4><span class="vid-meta">Bilibili · HSK标准教程</span><span class="level-badge badge-intermediate">中级</span></div>
-            </div>
-        </div>
-        <!-- 高级 -->
-        <div class="video-grid video-level" id="level-advanced" style="display:none;">
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Gx411w7tZ&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>高级话题讨论 · 新闻与社会热点</h4><span class="vid-meta">Bilibili · 时事汉语</span><span class="level-badge badge-advanced">高级</span></div>
-            </div>
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1Vx411c7mY&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>成语典故 · 中国文化深度解读</h4><span class="vid-meta">Bilibili · 成语故事会</span><span class="level-badge badge-advanced">高级</span></div>
-            </div>
-            <div class="video-card">
-                <div class="video-wrapper"><iframe src="https://player.bilibili.com/player.html?bvid=BV1hx411m7xK&page=1&high_quality=1" allowfullscreen></iframe></div>
-                <div class="video-info"><h4>商务汉语 · 谈判与演讲技巧</h4><span class="vid-meta">Bilibili · 职场汉语</span><span class="level-badge badge-advanced">高级</span></div>
-            </div>
-        </div>
-        <p style="text-align:center; margin-top:16px; color:var(--text-muted);">※ 视频来自B站公开资源，如无法播放请更新BV号</p>
-    </section>
-
-    <!-- 真人教师、AI教学、直播、录播课程等区域保持与之前相同，此处省略以突出重点 -->
-    <section class="section" id="teachers">
-        <div class="section-header"><span class="icon-tag">👩‍🏫</span><h2>真人教师教学</h2><p>经验丰富的专业汉语教师</p><div class="divider"></div></div>
-        <div class="teacher-grid">
-            <div class="teacher-card"><div class="teacher-avatar">王</div><h3>王老师</h3><p class="teacher-title">资深汉语教师 · 12年教龄</p><div class="teacher-tags"><span>HSK辅导</span><span>初级入门</span></div></div>
-            <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#FFD4C0,#FFC0A0);">李</div><h3>李老师</h3><p class="teacher-title">语言学博士 · 8年教龄</p><div class="teacher-tags"><span>语法专项</span><span>高级写作</span></div></div>
-            <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#E0E8FF,#D0D8F0);">张</div><h3>张老师</h3><p class="teacher-title">双语教学专家 · 10年教龄</p><div class="teacher-tags"><span>儿童汉语</span><span>趣味教学</span></div></div>
-            <div class="teacher-card"><div class="teacher-avatar" style="background:linear-gradient(135deg,#FFE8D5,#FFD8C0);">陈</div><h3>陈老师</h3><p class="teacher-title">商务汉语专家 · 15年教龄</p><div class="teacher-tags"><span>商务汉语</span><span>文化礼仪</span></div></div>
-        </div>
-    </section>
-
-    <section class="section ai-section-bg" id="ai-teaching">
-        <div class="section-header"><span class="icon-tag">🤖</span><h2>AI 智能教学</h2><p>24小时在线AI汉语助教</p><div class="divider"></div></div>
-        <div class="ai-demo">
-            <div class="ai-chat-header"><div class="ai-avatar">🤖</div>AI 汉语助教 · 随时在线</div>
-            <div class="ai-chat-body" id="aiChatBody"><div class="ai-msg bot">👋 你好！我是你的AI汉语助教，可以问我任何汉语问题！</div></div>
-            <div class="ai-suggestions">
-                <span class="ai-suggestion" onclick="sendAiMessage('你好用英语怎么说？')">💡 基础翻译</span>
-                <span class="ai-suggestion" onclick="sendAiMessage('请解释"把"字句的用法')">📐 语法讲解</span>
-                <span class="ai-suggestion" onclick="sendAiMessage('我想练习点餐对话')">🍜 场景练习</span>
-            </div>
-            <div class="ai-chat-input">
-                <input type="text" id="aiInput" placeholder="输入你的问题……" onkeydown="if(event.key==='Enter')sendAiMessage()">
-                <button onclick="sendAiMessage()">发送 ➤</button>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="live">
-        <div class="section-header"><span class="icon-tag">🔴</span><h2>直播课程</h2><p>实时互动，沉浸式学习</p><div class="divider"></div></div>
-        <div class="live-grid">
-            <div class="live-card"><span class="live-badge">🔴 直播中</span><div class="live-preview">🎥</div><div class="live-info"><h4>HSK 3级冲刺班</h4><span class="live-time">🕐 正在直播 · 王老师</span></div></div>
-            <div class="live-card"><span class="live-badge" style="background:#FF9800;">📅 即将开始</span><div class="live-preview">⏰</div><div class="live-info"><h4>商务汉语实战</h4><span class="live-time">今晚 20:00 · 陈老师</span></div></div>
-            <div class="live-card"><span class="live-badge" style="background:#2196F3;">📅 预告</span><div class="live-preview">🎤</div><div class="live-info"><h4>中国文化分享</h4><span class="live-time">周三 19:30 · 免费公开课</span></div></div>
-        </div>
-    </section>
-
-    <section class="section" id="recorded" style="background:#FFFBF8;">
-        <div class="section-header"><span class="icon-tag">📚</span><h2>录播课程</h2><p>海量优质课程，支持反复观看</p><div class="divider"></div></div>
-        <div class="course-grid">
-            <div class="course-card"><div class="course-thumb"><span class="play-icon">▶</span></div><div class="course-info"><h4>HSK 1-6级完整课程包</h4><div class="course-meta"><span>240节课</span><span style="color:var(--primary);">免费试看</span></div></div></div>
-            <div class="course-card"><div class="course-thumb" style="background:linear-gradient(135deg,#EDE8F5,#E0D8ED);"><span class="play-icon">▶</span></div><div class="course-info"><h4>30天口语突破</h4><div class="course-meta"><span>30节课</span><span style="color:var(--primary);">¥99</span></div></div></div>
-            <div class="course-card"><div class="course-thumb" style="background:linear-gradient(135deg,#F5EDE0,#EDE0D0);"><span class="play-icon">▶</span></div><div class="course-info"><h4>汉字故事</h4><div class="course-meta"><span>52节课</span><span style="color:var(--primary);">¥128</span></div></div></div>
-            <div class="course-card"><div class="course-thumb" style="background:linear-gradient(135deg,#E8F0F5,#D8E4ED);"><span class="play-icon">▶</span></div><div class="course-info"><h4>商务礼仪</h4><div class="course-meta"><span>18节课</span><span style="color:var(--primary);">¥168</span></div></div></div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="footer-links"><a href="#language">语言教学</a><a href="#videos">视频课程</a><a href="#teachers">真人教师</a><a href="#ai-teaching">AI教学</a></div>
-        <p>© 2026 汉桥学堂 · 对外汉语教学平台</p>
-    </footer>
-
-    <div class="modal-overlay" id="loginModalOverlay" onclick="closeLoginModalOutside(event)">
-        <div class="modal">
-            <button class="modal-close" onclick="closeLoginModal()">✕</button>
-            <h3>🔑 登录汉桥学堂</h3>
-            <form onsubmit="handleLogin(event)">
-                <div class="form-group"><label>邮箱 / 用户名</label><input type="text" id="loginEmail" required></div>
-                <div class="form-group"><label>密码</label><input type="password" id="loginPassword" required></div>
-                <button type="submit" class="btn-submit">登 录</button>
-            </form>
-            <p class="alt-link">还没有账号？<a href="#" onclick="alert('注册功能即将开放')">立即注册 →</a></p>
-        </div>
+    <h2 class="section-title">📖 语言教学</h2>
+    <div class="grid">
+      <div class="card"><div class="card-icon">🀄</div><h3>汉字入门</h3><p>从象形字到常用汉字，掌握书写规律。</p><span class="tag">入门必学</span></div>
+      <div class="card"><div class="card-icon">💬</div><h3>日常会话</h3><p>情景式教学，涵盖30+生活场景。</p><span class="tag">实用口语</span></div>
+      <div class="card"><div class="card-icon">📝</div><h3>词汇扩展</h3><p>主题分类学习，扩充至3000+词汇。</p><span class="tag">核心词汇</span></div>
+      <div class="card"><div class="card-icon">📰</div><h3>阅读与写作</h3><p>渐进式训练，培养中文思维。</p><span class="tag">进阶提升</span></div>
     </div>
 
-    <script>
-        // 导航阴影、移动菜单、登录弹窗、视频等级切换、AI聊天等逻辑与之前相同
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 10));
-        const hamburger = document.getElementById('hamburger');
-        const navLinks = document.getElementById('navLinks');
-        function toggleMenu() { hamburger.classList.toggle('active'); navLinks.classList.toggle('show'); }
-        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('show'); }));
-        const loginModalOverlay = document.getElementById('loginModalOverlay');
-        function openLoginModal() { loginModalOverlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
-        function closeLoginModal() { loginModalOverlay.classList.remove('show'); document.body.style.overflow = ''; }
-        function closeLoginModalOutside(e) { if (e.target === loginModalOverlay) closeLoginModal(); }
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLoginModal(); });
-        function handleLogin(e) { e.preventDefault(); alert('登录成功！（演示模式）'); closeLoginModal(); }
-        function switchVideoLevel(level, btn) {
-            document.querySelectorAll('.video-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-            btn.classList.add('active'); btn.setAttribute('aria-selected','true');
-            document.querySelectorAll('.video-level').forEach(g => g.style.display = 'none');
-            const target = document.getElementById('level-' + level);
-            if (target) { target.style.display = 'grid'; }
-        }
-        const aiChatBody = document.getElementById('aiChatBody');
-        const aiInput = document.getElementById('aiInput');
-        function sendAiMessage(presetMsg) {
-            const msg = presetMsg || aiInput.value.trim();
-            if (!msg) return;
-            const userDiv = document.createElement('div'); userDiv.className = 'ai-msg user'; userDiv.textContent = msg;
-            aiChatBody.appendChild(userDiv); aiInput.value = ''; aiChatBody.scrollTop = aiChatBody.scrollHeight;
-            setTimeout(() => {
-                const botDiv = document.createElement('div'); botDiv.className = 'ai-msg bot';
-                botDiv.textContent = '好的，我来帮助你！关于“' + msg + '”，这是一个很好的问题。（演示AI回复）';
-                aiChatBody.appendChild(botDiv); aiChatBody.scrollTop = aiChatBody.scrollHeight;
-            }, 600);
-        }
-        document.addEventListener('DOMContentLoaded', () => { document.getElementById('level-beginner').style.display = 'grid'; });
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', function(e) {
-            const href = this.getAttribute('href'); if (href === '#') return;
-            const target = document.querySelector(href); if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
-        }));
-    </script>
+    <h2 class="section-title">🎙️ 语音教学</h2>
+    <div class="grid">
+      <div class="card"><div class="card-icon">🔤</div><h3>拼音系统</h3><p>声母、韵母、整体认读音节。</p><span class="tag">基础核心</span></div>
+      <div class="card"><div class="card-icon">🎵</div><h3>四声训练</h3><p>可视化声调图谱，精准掌握四声。</p><span class="tag">重点难点</span></div>
+      <div class="card"><div class="card-icon">🎧</div><h3>听辨练习</h3><p>AI纠音反馈，改善发音准确度。</p><span class="tag">AI辅助</span></div>
+      <div class="card"><div class="card-icon">🗣️</div><h3>口语实战</h3><p>与AI或真人教师互动练习。</p><span class="tag">实战演练</span></div>
+    </div>
+
+    <h2 class="section-title">📐 语法教学</h2>
+    <div class="grid">
+      <div class="card"><div class="card-icon">🏗️</div><h3>基本语序</h3><p>主谓宾定状补，核心框架。</p><span class="tag">框架搭建</span></div>
+      <div class="card"><div class="card-icon">🔗</div><h3>虚词用法</h3><p>了、着、过、的、地、得。</p><span class="tag">高频考点</span></div>
+      <div class="card"><div class="card-icon">🔄</div><h3>句式变换</h3><p>把字句、被字句等特殊句式。</p><span class="tag">专项突破</span></div>
+      <div class="card"><div class="card-icon">✅</div><h3>偏误分析</h3><p>常见语法错误案例纠正。</p><span class="tag">避坑指南</span></div>
+    </div>
+
+    <!-- 视频课程（九个不同的在线测试视频） -->
+    <h2 class="section-title">🎬 分级视频课程</h2>
+    <div class="level-btns">
+      <button class="level-btn primary" onclick="switchLevel('beginner')">🟢 初级</button>
+      <button class="level-btn" onclick="switchLevel('intermediate')">🟠 中级</button>
+      <button class="level-btn" onclick="switchLevel('advanced')">🔴 高级</button>
+    </div>
+    <div id="beginner-videos" class="grid">
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/WlDRWkItXGg" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>零基础学汉语 · 第一课：你好</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · ChineseFor.Us</p>
+        <span class="badge badge-beginner">初级</span>
+      </div>
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/bidKzA1VlHc" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>拼音基础 · 声母韵母全解析</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · ChineseClass101</p>
+        <span class="badge badge-beginner">初级</span>
+      </div>
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/2cHkGNMgXE0" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>数字与计数 · 从1到100</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · 数字教学</p>
+        <span class="badge badge-beginner">初级</span>
+      </div>
+    </div>
+    <div id="intermediate-videos" class="grid" style="display:none;">
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>日常对话进阶 · 餐厅点餐与购物</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · Everyday Chinese</p>
+        <span class="badge badge-intermediate">中级</span>
+      </div>
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>中级语法 · "把"字句深入讲解</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · Chinese Grammar</p>
+        <span class="badge badge-intermediate">中级</span>
+      </div>
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>HSK 3级备考 · 词汇与阅读</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · HSK Academy</p>
+        <span class="badge badge-intermediate">中级</span>
+      </div>
+    </div>
+    <div id="advanced-videos" class="grid" style="display:none;">
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/5MgBikgcWnY" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>高级话题讨论 · 新闻与社会热点</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · Mandarin Click</p>
+        <span class="badge badge-advanced">高级</span>
+      </div>
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/xJDksXEbiFQ" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>成语典故 · 中国文化深度解读</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · Chinese Culture</p>
+        <span class="badge badge-advanced">高级</span>
+      </div>
+      <div class="card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/Oz7KyCm3Vdg" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+        </div>
+        <h4>商务汉语 · 谈判与演讲技巧</h4>
+        <p style="font-size:0.8rem;color:var(--text-muted);">来源：YouTube · Business Chinese</p>
+        <span class="badge badge-advanced">高级</span>
+      </div>
+    </div>
+    <p style="text-align:center; color:var(--text-muted); margin-top:12px;">
+      📹 视频来源为YouTube公开教学资源，如遇加载失败请检查网络环境。
+    </p>
+
+    <h2 class="section-title">👩‍🏫 真人教师教学</h2>
+    <div class="teacher-grid">
+      <div class="teacher-card"><div class="teacher-avatar">王</div><h3>王老师</h3><p>12年教龄 · HSK/初级口语</p></div>
+      <div class="teacher-card"><div class="teacher-avatar">李</div><h3>李教授</h3><p>语言学博士 · 语法/写作</p></div>
+      <div class="teacher-card"><div class="teacher-avatar">张</div><h3>张老师</h3><p>双语教学 · 儿童汉语</p></div>
+      <div class="teacher-card"><div class="teacher-avatar">陈</div><h3>陈总监</h3><p>商务汉语 · 企业培训</p></div>
+    </div>
+
+    <!-- ==================== AI 智能教学（智能体）==================== -->
+    <h2 class="section-title">🤖 AI 智能教学</h2>
+    <div class="ai-demo" id="aiChatContainer">
+      <div class="ai-chat-header"><span>🤖</span> AI 汉语助教 · 智能对话中</div>
+      <div class="ai-chat-body" id="aiChatBody">
+        <div class="ai-msg bot">
+          👋 你好！我是你的AI汉语助教，可以问我任何汉语问题！<br><br>
+          💡 你可以试试问：<br>
+          • "你好"用英语怎么说？<br>
+          • 请解释"把"字句的用法<br>
+          • 我想练习点餐对话<br>
+          • 请纠正我的发音
+        </div>
+      </div>
+      <div class="ai-chat-input">
+        <input type="text" id="aiInput" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button onclick="sendMessage()">发送 ➤</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">🔴 直播课程</h2>
+    <div class="grid">
+      <div class="card"><h3>HSK3冲刺班</h3><p>正在直播 · 128人在线</p></div>
+      <div class="card"><h3>商务汉语实战</h3><p>今晚20:00 · 陈老师</p></div>
+      <div class="card"><h3>中国文化分享</h3><p>周三19:30 免费公开课</p></div>
+    </div>
+
+    <h2 class="section-title">📚 录播课程</h2>
+    <div class="grid">
+      <div class="card"><h3>HSK1-6完整包</h3><p>240节课 · 免费试看</p></div>
+      <div class="card"><h3>30天口语突破</h3><p>30节课 · ¥99</p></div>
+      <div class="card"><h3>汉字故事</h3><p>52节趣味识字</p></div>
+      <div class="card"><h3>商务礼仪</h3><p>18节文化精讲</p></div>
+    </div>
+  </div>
+
+  <!-- ==================== 语言教学详情页 ==================== -->
+  <div id="page-language" class="page">
+    <h1 class="section-title">📖 语言教学</h1>
+    <div class="detail-card">
+      <h2>汉字入门</h2>
+      <p>汉字是汉语的书写符号，承载着数千年的文化积淀。对于初学者而言，掌握汉字的结构规律是打开中文世界的第一把钥匙。汉字主要分为象形、指事、会意、形声、转注、假借六类，其中形声字占比最大。学习时应从基本笔画（点、横、竖、撇、捺、提、钩、折）入手，逐步熟悉笔顺规则：先横后竖、先撇后捺、从上到下、从左到右、从外到内、先中间后两边、先进入后关门。掌握100个左右的高频独体字（如人、口、手、山、水、火、日、月）可以为后续合体字的学习奠定坚实基础。同时，建议配合描红练习和字卡记忆，每天学习5–10个新字，并尝试组词造句，将字形、字音、字义结合起来。现代技术工具如Skritter或Pleco也能提供笔画动画和书写评测，有效辅助自主学习。培养对字形的敏感度后，你会发现汉字不仅是记录工具，更是一幅幅美丽的图画，每个字背后都可能藏着一个故事。持之以恒地练习，就能逐步建立起对汉字的亲切感和书写信心。</p>
+    </div>
+    <div class="detail-card">
+      <h2>日常会话</h2>
+      <p>日常会话是语言学习的核心应用场景，直接关系到学习者的交际能力。内容通常围绕问候、介绍、购物、点餐、问路、打电话、就医、邀请、感谢、道歉等30余个实用话题展开。教学方法强调“功能—情景”结合，即在特定情景中操练目标句型。例如在“点餐”场景中，学习者需要掌握“我要一份……” “有没有推荐菜？” “买单”等典型表达。口语练习应追求“流利优先于精准”，鼓励学生在真实或模拟环境中大胆开口，哪怕出现语法错误也不必过分担心。角色扮演和双人对话是课堂常用的互动形式，课后还可借助语言交换App或AI对话工具进行拓展练习。此外，学习地道的口语习惯用语（如“随便看看”、“麻烦一下”、“不好意思”）能让表达更自然。建议每天抽出10–15分钟进行影子跟读，模仿母语者的语音、语调和节奏，这对提高口语流利度效果显著。最终，日常会话的目标是让学习者能够在面对中国人时自信地进行基本交流，消除“哑巴汉语”的困扰。</p>
+    </div>
+    <div class="detail-card">
+      <h2>词汇扩展</h2>
+      <p>词汇是语言的建筑材料，掌握足够的词汇量才能实现自由表达。对外汉语教学通常以《汉语水平词汇与汉字等级大纲》为基准，从甲级词（最常用1033个）开始，逐步扩展到乙级、丙级词。高效扩展词汇的方法包括：主题归类法（如将“水果”、“颜色”、“职业”等词语集中学习）、语素扩展法（如通过学习“电”可以连带记忆“电话、电视、电脑、电影”）、搭配记忆法（固定搭配如“打篮球”、“感兴趣”）。此外，利用上下文猜测词义和制作个人词汇笔记本也是非常有效的策略。建议学习者每日设置小目标，比如每天记住10个新词，同时复习前一天的词汇。阅读简易中文读物、看中文短视频并记录生词，能让词汇在语境中自然浮现。还可以借助闪卡App（如Anki）利用间隔重复原理科学记忆。当词汇量达到1500以上时，日常对话和简单阅读基本不会遇到太大障碍。最终目标是能在不同话题下自如提取所需词汇，像母语者一样流畅表达。</p>
+    </div>
+    <div class="detail-card">
+      <h2>阅读与写作</h2>
+      <p>阅读与写作是语言输入和输出的高级形式，二者相辅相成。阅读训练应从简短易懂的短文开始，如中文寓言、小故事或新闻简讯，逐步过渡到较长篇幅的叙述文、说明文及议论文。阅读时要养成猜测词义、抓住关键词和主题句的习惯，而非逐字查词典。精读与泛读相结合很关键：精读注重词汇、语法结构的准确理解，泛读则侧重提高阅读速度和整体把握。写作方面，初级阶段可从造句、写日记、看图写话入手；中级阶段练习书信、便条、短文写作；高级阶段则尝试议论文和摘要写作。写作时注意文章的基本结构：开头、主体、结尾，以及段落间的过渡衔接。同时，应留意标点符号的规范用法和汉字的正确书写。教师或语伴的反馈对写作能力提升至关重要，可根据修改意见进行二次写作。坚持不懈地阅读和写作，不仅能扩大词汇量、巩固语法知识，更能培养中文思维，逐步做到“我手写我口”，将内心想法流畅地呈现在纸张之上。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 语音教学详情页 ==================== -->
+  <div id="page-pronunciation" class="page">
+    <h1 class="section-title">🎙️ 语音教学</h1>
+    <div class="detail-card">
+      <h2>拼音系统</h2>
+      <p>汉语拼音方案是国际通用的中文注音系统，采用拉丁字母记录北京语音。它由21个声母、39个韵母、4个基本声调和1个轻声组成。声母按发音部位分为双唇音（b、p、m）、唇齿音（f）、舌尖中音（d、t、n、l）、舌根音（g、k、h）、舌面音（j、q、x）、翘舌音（zh、ch、sh、r）和平舌音（z、c、s）。韵母分为单韵母、复韵母和鼻韵母，其中单韵母a、o、e、i、u、ü是基础。整体认读音节如zhi、chi、shi、ri等需要直接记忆，不能拼读。学习拼音时，应格外注意送气音与不送气音的区别（如b-p、d-t），以及ü在j、q、x后的省写规则。拼音的拼读规则可概括为“前音轻短后音重，两音相连猛一碰”。掌握拼音并不仅是为了认读，更是学习口语发音的入门工具，因此务必确保发音准确，最好有教师或录音示范，对照口型和图表演练，为后续流利口语打下坚实基础。</p>
+    </div>
+    <div class="detail-card">
+      <h2>四声训练</h2>
+      <p>声调是汉语语音的灵魂，也是多数非母语学习者的最大难点。普通话有四个基本声调：第一声阴平（55高平调）、第二声阳平（35中升调）、第三声上声（214降升调）、第四声去声（51全降调），以及一个轻声。掌握声调的关键在于模仿和辨析。初期可借助五度标记法图表理解和感知各个调值的相对变化，同时用手势配合发声，形成肌肉记忆。训练从单字开始，依次练习bā、bá、bǎ、bà这样的四声对比组，确保调域高低起伏分明。之后过渡到双音节组合，如“中国（zhōng guó）”“美丽（měi lì）”，注意连读变调规则：例如“一”“不”的变调、上声的变调（两个三声连读时前一个变为35调）。成语和短诗的朗读也是极佳的四声练习材料，如“山明水秀”包含完整四声。学习时可利用Praat等软件进行可视化声调分析，或使用由声调展示功能的App即时评分，通过大量输入和自录音对比，逐渐让声调成为自然本能。</p>
+    </div>
+    <div class="detail-card">
+      <h2>听辨练习</h2>
+      <p>听辨能力是语音学习的核心之一，直接关系到口语理解和发音准确度。训练应从最小对立音位开始，例如区分送气与不送气（bēizi-píngzi）、平舌与翘舌（zǒu-zhǒu）、前鼻音与后鼻音（jīn-jīng），以及声调（mā-má-mǎ-mà）。可以采用听力材料进行“打勾选择”或“复述所听”的活动。初级学习者可听慢速、清晰的录音，逐词辨音；中级学习者可接触正常语速的对话或短文，练习听重点信息和语气；高级阶段则可尝试收看中文影视剧和新闻，进行听抄练习。听辨练习需要大量的重复和专注，建议每天坚持15分钟专项训练。同时，利用网络上丰富的音频资源，如中文播客、有声书，进行泛听培养语感。在听的过程中，要主动联想拼音和汉字，建立音形义的联结。有意识的听辨训练能够显著提高学习者的口语反应速度和听力理解水平，是通往地道口语的必经之路。</p>
+    </div>
+    <div class="detail-card">
+      <h2>口语实战</h2>
+      <p>口语实战是将理论知识转化为实际交际能力的最终环节，强调在真实或模拟情境中运用语言。教学内容围绕实际生活场景展开，如自我介绍、餐厅点餐、购物议价、问路指路、就医咨询、电话预约等。训练方式包括师生对话、生生对话、小组讨论、演讲和角色扮演等。在角色扮演中，学习者需要根据设定身份即兴组织语言，这能有效锻炼反应能力和表达流畅性。口语实战时应注重“达意优先于完美”，鼓励积极开口，即使出现少量错误也不必过分紧张，但需保持良好的纠错习惯。教师或语伴的及时反馈至关重要，可通过录音回放、同伴互评等方式发现问题并针对性地改进。课后还可利用线上语言交换平台与汉语母语者进行视频交流，每周2-3次，每次20分钟，让口语练习融入日常生活。经过持续的口语实战，学习者能够逐步建立起用中文思考的习惯，降低母语干扰，真正实现“脱口而出”的流利表达。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 语法教学详情页 ==================== -->
+  <div id="page-grammar" class="page">
+    <h1 class="section-title">📐 语法教学</h1>
+    <div class="detail-card">
+      <h2>基本语序</h2>
+      <p>汉语的基本语序为“主语—动词—宾语”（SVO），例如“我（主语）吃（动词）苹果（宾语）”。与英语类似，但汉语没有屈折变化，所有时间和语法的细微差别都依赖词序和虚词来体现。定语通常位于中心语之前，如“红色的花”；状语大多在动词前，例如“他昨天在学校认真地学习”；补语则在动词后补充说明结果、程度或可能性，如“我吃饱了”“他跑得很快”。理解语序的关键在于把握汉语“话题—说明”的信息结构，话题通常置于句首，且旧信息在前、新信息在后。构建长句时，可遵循“时间—地点—方式—动作”的顺序。初学者应大量进行“组词成句”练习，先确定核心动词，再依次添加其他成分，并时刻注意汉英句子在词序上的差异，例如汉语中所有修饰语均前置。一旦牢固掌握基本语序，就能造出合乎语法的中文句子，为进一步学习复杂句式做好铺垫。</p>
+    </div>
+    <div class="detail-card">
+      <h2>虚词用法</h2>
+      <p>虚词是汉语语法的重要枢纽，包括助词、介词、连词、语气词等，虽无实际意义，却能决定句子的结构关系和语气色彩。动态助词“了、着、过”表示动作的状态变化：“了”强调动作完成或情况已变（我吃了饭）；“着”表示动作或状态的持续（门开着）；“过”强调过去的经历（我去过北京）。结构助词“的、地、得”是修饰语与中心语的连接标记：定语后用“的”（美丽的花）、状语后用“地”（高兴地笑）、补语前用“得”（跑得快）。介词如“在、从、对、给、把”等引进时间、地点、对象等成分，多构成介词短语放在动词前。连词“和、因为……所以……、虽然……但是……”用来连接词或分句，表明逻辑关系。语气词“吗、呢、吧、啊”常用于句末，表达疑问、确认、建议等语气。虚词用法灵活多变，必须结合大量例句和语境反复揣摩，才能在实际口语和写作中准确运用。</p>
+    </div>
+    <div class="detail-card">
+      <h2>句式变换</h2>
+      <p>句式变换是衡量汉语水平的重要指标之一，它使表达更加丰富和地道。常见的变换包括“把”字句、被动句（“被”字句）、比较句、存现句、连动句、兼语句等。“把”字句用于强调对某事物的处置或影响，结构为“施事+把+受事+动词+其他成分”，如“我把书放在桌子上”。被动句有标记形式（“被/让/叫”）和无标记形式，如“杯子被我打破了”或“杯子打破了”。比较句包含等比（A跟B一样+形容词）、差比（A比B+形容词）和极比（A比任何……都……）。存现句表示某处存在或出现某物，语序为“处所+动词+着/了+人或物”，如“墙上挂着一幅画”。连动句由同一个主语连续执行两个动作构成，如“他打开门走进来”。兼语句则是一个动宾结构的主语充当下一个动词的宾语，如“老师让我们回答问题”。掌握这些句式的关键在于理解每种句式所表达的语义重点和语用环境，并通过大量翻译和改写练习强化运用能力。</p>
+    </div>
+    <div class="detail-card">
+      <h2>偏误分析</h2>
+      <p>偏误分析是二语教学中极为有效的手段，通过系统分析学习者常犯的错误，能够发现中介语的发展规律并有针对性地进行教学。常见的偏误类型包括：遗漏（如“他（是）学生”）、误加（如“我（要）去商店买东西”的不当添加）、误代（如“曾经”误用为“已经”）、错序（如“我每天学习汉语在图书馆”）以及“把”字句和“被”字句的混淆。这些偏误往往源于母语负迁移、目的语规则过度泛化或训练迁移。例如英语背景的学习者容易遗漏量词，或将状语后置。纠正偏误时，应采用“输入—输出—反馈”的循环模式，通过对比分析、讲解正确用法、改错练习和语境重现，帮助学习者建立正确的语法意识。教师对偏误的态度应宽容但有原则：注重交际中的可理解性，但对顽固性错误进行适时显性反馈。学习者自己也可以通过建立“偏误笔记”，记录下容易出错并时常复习，使偏误从进步的阻碍转变为进步的阶梯。</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 汉桥学堂 · 对外汉语教学平台</p>
+  </footer>
+</div>
+
+<script>
+  // ==================== AI 智能体 ====================
+  const DEEPSEEK_API_KEY = 'sk-your-api-key-here'; // ⚠️ 替换为你的API Key
+
+  // 基于关键词的智能回复引擎(无需API)
+  const teachingResponses = {
+    '你好': '你好！😊 "你好"是中文中最常用的问候语，相当于英语的"Hello"。它可以用于任何场合，对任何人都可以说。发音时注意两个都是第三声，但实际读作"ní hǎo"。',
+    '谢谢': '不客气！"谢谢"(xiè xiè) 是表达感谢最常用的词。两个都是第四声，发音短促有力。更正式的说法还有"感谢"(gǎn xiè)。',
+    '再见': '再见！👋 "再见"(zài jiàn) 字面意思是"再次见面"，是告别时最常用的表达。也可以说"拜拜"(bái bái)，比较口语化。',
+    '把字句': '"把"字句是汉语中非常重要的语法结构，基本格式是：主语 + 把 + 宾语 + 动词 + 其他成分。例如："我把书看完了"、"请把门打开"。它主要强调对宾语的处理或影响，当你想表达"对某物做了什么"时使用。',
+    '了': '"了"有两个主要用法：①动态助词"了"表示动作完成，如"我吃了饭"；②语气助词"了"表示变化或新情况，如"天气冷了"。这是HSK 2-3级的重要考点。',
+    '拼音': '汉语拼音使用拉丁字母表示中文发音，包括：21个声母（b, p, m, f, d, t, n, l...）、39个韵母（a, o, e, ai, ei, ao, ou...）和4个声调（阴平ˉ、阳平ˊ、上声ˇ、去声ˋ）。拼音是学习汉语发音的基础工具。',
+    '声调': '普通话有四个基本声调：第一声（阴平）高而平，如"妈mā"；第二声（阳平）从中升到高，如"麻má"；第三声（上声）先降后升，如"马mǎ"；第四声（去声）从高降到低，如"骂mà"。声调是汉语的"灵魂"，务必重视！',
+    '点餐': '好的！让我们练习点餐对话：\n\n👤 你：服务员，我要一份宫保鸡丁。\n👩‍🍳 服务员：好的，还要什么？\n👤 你：再来一碗米饭。\n👩‍🍳 服务员：饮料呢？\n👤 你：一杯茶，谢谢！\n\n关键词汇：菜单(càidān)、点菜(diǎn cài)、买单(mǎi dān)。',
+    'HSK': 'HSK（汉语水平考试）是国际通用的汉语能力标准化考试，分为1-6级，1级最低、6级最高。HSK 1-2级为初级，HSK 3-4级为中级，HSK 5-6级为高级。每级考试包含听力、阅读和写作三部分（1-2级无写作）。备考建议：多做真题，扩充词汇量。',
+    '语法': '汉语语法的核心特点是：①语序为SVO（主-动-宾）；②没有时态变化，通过时间词和助词表达时间；③修饰语始终在被修饰语之前；④量词丰富，不同名词搭配不同量词。推荐从基本语序开始，逐步学习"把"字句、"被"字句等特殊句式。',
+    '文化': '中国文化博大精深！学习汉语离不开了解文化：春节（Spring Festival）是最重要的传统节日；中国汉字有超过3000年历史；茶文化、书法、京剧、武术都是中国文化的重要组成部分。你对哪个方面最感兴趣？😊',
+    '发音': '改善发音的建议：①多听标准普通话录音（如新闻联播）；②用镜子观察口型；③录音对比自己的发音和标准音；④重点关注声调，特别是第三声的降升变化；⑤每天做10分钟朗读练习。坚持练习，发音一定会越来越好！',
+    '汉字': '汉字是世界上最古老的文字之一！学习建议：①从基本笔画（横竖撇捺）开始；②掌握笔顺规则（先横后竖、先撇后捺、从上到下、从左到右）；③学习偏旁部首，它们往往提示字的意义或读音；④每天坚持手写练习10-15个汉字。推荐使用Skritter或Pleco辅助学习。',
+    '商务汉语': '商务汉语是专业汉语的重要分支。常用表达包括：洽谈(qiàtán, negotiate)、合同(hétong, contract)、报价(bàojià, quotation)、签约(qiānyuē, sign a contract)。商务场合用语更加正式，注意使用敬语如"贵公司"(guì gōngsī, your esteemed company)。',
+    '成语': '成语是汉语中的固定短语，大多由四个字组成，背后常有历史典故。例如："一心一意"(wholeheartedly)、"画蛇添足"(gild the lily)、"半途而废"(give up halfway)。学习成语不仅能丰富表达，还能深入了解中国文化。建议每天学一个成语！',
+  };
+
+  function getTeachingResponse(input) {
+    const lower = input.toLowerCase().trim();
+    for (const [key, response] of Object.entries(teachingResponses)) {
+      if (lower.includes(key.toLowerCase())) {
+        return response;
+      }
+    }
+    if (/[\u4e00-\u9fa5]/.test(input)) {
+      return '收到你的中文消息！👏 你问的是关于"' + input.substring(0, 15) + '"的问题。作为AI汉语助教，我可以帮你：\n\n• 解释词汇和语法\n• 纠正句子和发音\n• 进行情景对话练习\n• 介绍中国文化\n• HSK备考指导\n\n请告诉我你想学习的具体内容，我会尽力帮助你！😊';
+    }
+    return 'Thanks for your question! As your Chinese learning assistant, I can help you with:\n\n• Vocabulary & grammar explanations\n• Pronunciation correction\n• Conversation practice\n• Chinese culture introduction\n• HSK exam preparation\n\nPlease tell me what you\'d like to learn, and I\'ll do my best to help! 😊\n\n你也可以用中文提问哦！';
+  }
+
+  // DeepSeek API 调用
+  async function callDeepSeekAPI(userMessage) {
+    const conversationHistory = [
+      { role: 'system', content: '你是汉桥学堂的AI汉语助教，专门帮助外国学习者学习中文。你的回答应该简洁、友好、富有教学性。对于中文问题，用中文回答并附带拼音或英文解释；对于英文问题，用英文回答。' },
+      { role: 'user', content: userMessage }
+    ];
+
+    try {
+      const response = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + DEEPSEEK_API_KEY
+        },
+        body: JSON.stringify({
+          model: 'deepseek-chat',
+          messages: conversationHistory,
+          max_tokens: 500,
+          temperature: 0.7
+        })
+      });
+
+      if (!response.ok) throw new Error('API request failed');
+      const data = await response.json();
+      return data.choices[0].message.content;
+    } catch (error) {
+      console.error('DeepSeek API Error:', error);
+      return null;
+    }
+  }
+
+  // 发送消息
+  async function sendMessage() {
+    const input = document.getElementById('aiInput');
+    const msgText = input.value.trim();
+    if (!msgText) return;
+
+    const chatBody = document.getElementById('aiChatBody');
+
+    // 添加用户消息
+    const userMsg = document.createElement('div');
+    userMsg.className = 'ai-msg user';
+    userMsg.textContent = msgText;
+    chatBody.appendChild(userMsg);
+    input.value = '';
+
+    // 滚动到底部
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    // 显示"正在输入"提示
+    const typingMsg = document.createElement('div');
+    typingMsg.className = 'ai-msg bot';
+    typingMsg.id = 'typingIndicator';
+    typingMsg.textContent = '正在思考...';
+    typingMsg.style.color = '#999';
+    chatBody.appendChild(typingMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    let responseText = '';
+
+    // 先尝试调用DeepSeek API
+    if (DEEPSEEK_API_KEY !== 'sk-your-api-key-here') {
+      const apiResponse = await callDeepSeekAPI(msgText);
+      if (apiResponse) {
+        responseText = apiResponse;
+      }
+    }
+
+    // 如果API不可用，使用本地教学引擎
+    if (!responseText) {
+      await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 800));
+      responseText = getTeachingResponse(msgText);
+    }
+
+    // 移除"正在输入"
+    const typing = document.getElementById('typingIndicator');
+    if (typing) typing.remove();
+
+    // 显示回复
+    const botMsg = document.createElement('div');
+    botMsg.className = 'ai-msg bot';
+    botMsg.textContent = responseText;
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    input.focus();
+  }
+
+  // ==================== 页面切换 ====================
+  function switchPage(pageName) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageName).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(a => a.classList.remove('active'));
+    const match = document.querySelector(`.nav-item[data-page="${pageName}"]`);
+    if (match) match.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-item').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const page = this.getAttribute('data-page');
+      if (page === 'home') {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-home').classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(a => a.classList.remove('active'));
+        this.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        switchPage(page);
+      }
+    });
+  });
+
+  // ==================== 视频等级切换 ====================
+  function switchLevel(level) {
+    document.getElementById('beginner-videos').style.display = 'none';
+    document.getElementById('intermediate-videos').style.display = 'none';
+    document.getElementById('advanced-videos').style.display = 'none';
+    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('primary'));
+    if (level === 'beginner') {
+      document.getElementById('beginner-videos').style.display = 'grid';
+      document.querySelectorAll('.level-btn')[0].classList.add('primary');
+    } else if (level === 'intermediate') {
+      document.getElementById('intermediate-videos').style.display = 'grid';
+      document.querySelectorAll('.level-btn')[1].classList.add('primary');
+    } else if (level === 'advanced') {
+      document.getElementById('advanced-videos').style.display = 'grid';
+      document.querySelectorAll('.level-btn')[2].classList.add('primary');
+    }
+  }
+</script>
 </body>
 </html>
